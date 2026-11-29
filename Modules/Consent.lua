@@ -37,7 +37,6 @@ function Core.OnConsentFrameLoad(frame)
     if Core.GetCaptureState() == "idle" then
       Core.StartCapture()
     end
-    Core.StartShareReminders()
   end)
 
   frame.DeclineButton:SetScript("OnClick", function()
@@ -79,7 +78,6 @@ function Core.HandleConsentOnLogin()
       Core.StartCapture()
     end
 
-    Core.StartShareReminders()
   -- consent == false: declined; show reminder that data collection is disabled.
   elseif consent == false then
     Core.Print(l10n("Data collection is disabled (previously declined). Use \"/qlt consent\" to re-enable."))
